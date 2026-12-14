@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los 7 Elementos Determinantes | SHOCKING-NEURAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E27; --glass:rgba(255,255,255,0.05); --border:rgba(255,255,255,0.12);
+  --cyan:#00F3FF; --purple:#9D4EDD; --emerald:#00FF9D; --gold:#FFD700;
+  --magenta:#FF2FD6; --orange:#F27D26; --text:#F5F2ED; --muted:#8A94A6; --error:#FF4444;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,14,39,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:'Orbitron',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer}
+.topbar .spacer{flex:1}
+.btn-home{padding:8px 16px;background:var(--glass);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:.82rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.btn-home:hover{border-color:var(--cyan);color:var(--cyan)}
+.view{display:none;animation:fade .45s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hub-head{text-align:center;padding:50px 0 10px}
+.hub-head h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub-head p{color:var(--muted);max-width:700px;margin:0 auto;font-size:1.05rem}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin:44px 0 70px}
+.element-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;padding:28px;color:var(--text);transition:.4s;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.element-card:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 15px 40px rgba(0,243,255,.15)}
+.element-card.soon{opacity:.55;cursor:not-allowed}
+.element-card.soon:hover{transform:none;border-color:var(--border);box-shadow:none}
+.card-icon{font-size:2.4rem;margin-bottom:14px}
+.card-title{font-family:'Orbitron',sans-serif;font-size:1.1rem;margin-bottom:10px;color:var(--gold)}
+.card-desc{font-size:.88rem;color:var(--muted)}
+.module-header{text-align:center;margin:44px 0 40px}
+.module-header h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--accent);margin-bottom:10px}
+.module-header p{color:var(--muted);font-size:1.05rem}
+.content-block{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:26px;border-left:4px solid var(--accent)}
+.content-block h2{font-family:'Orbitron',sans-serif;color:var(--accent);font-size:1.25rem;margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.content-block h3{color:var(--gold);font-size:1.05rem;margin:20px 0 10px}
+.content-block p,.content-block li{color:var(--text);margin-bottom:10px;font-size:.98rem}
+.content-block ul{padding-left:20px;margin-bottom:14px}
+.highlight-box{background:rgba(255,215,0,.1);border-left:3px solid var(--gold);padding:15px;margin:14px 0;border-radius:0 8px 8px 0}
+.warning-box{background:rgba(255,68,68,.1);border-left:3px solid var(--error);padding:15px;margin:14px 0;border-radius:0 8px 8px 0;color:#ff9a9a}
+.nbf-box{background:rgba(242,125,38,.1);border-left:3px solid var(--orange);padding:15px;margin:14px 0;border-radius:0 8px 8px 0}
+.example-box{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0}
+.example-box .en{color:var(--emerald);font-weight:600;margin-bottom:5px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.example-box .es{color:var(--muted);font-size:.93rem}
+.audio-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent);border:none;border-radius:50%;color:#000;cursor:pointer;margin-left:8px;transition:.3s;font-size:.9rem;flex-shrink:0}
+.audio-btn:hover{background:var(--emerald);transform:scale(1.1)}
+.quiz-option{display:block;width:100%;padding:14px;margin-bottom:10px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;color:var(--text);text-align:left;cursor:pointer;transition:.3s;font-size:.98rem;font-family:'Inter',sans-serif}
+.quiz-option:hover{border-color:var(--accent);background:rgba(255,255,255,.05)}
+.quiz-option.correct{border-color:var(--emerald);background:rgba(0,255,157,.2);color:var(--emerald)}
+.quiz-option.wrong{border-color:var(--error);background:rgba(255,68,68,.2);color:var(--error)}
+.feedback{margin-top:10px;padding:10px;border-radius:8px;display:none;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem}
+.tbl th{padding:12px;text-align:left;border:1px solid var(--border);color:var(--accent);background:rgba(255,255,255,.04)}
+.tbl td{padding:12px;border:1px solid var(--border)}
+.bottom-nav{display:flex;justify-content:space-between;margin:50px 0 40px;flex-wrap:wrap;gap:14px}
+.btn-nav{padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:10px;transition:.3s;cursor:pointer;border:none;font-family:'Inter',sans-serif;font-size:.95rem}
+.btn-prev{background:var(--glass);border:1px solid var(--border);color:var(--text)}
+.btn-prev:hover{border-color:var(--accent)}
+.btn-next{background:linear-gradient(135deg,var(--accent),var(--cyan));color:#000}
+.btn-next:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,243,255,.3)}
+.subnav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 30px}
+.subnav button{padding:9px 16px;background:var(--glass);border:1px solid var(--border);border-radius:20px;color:var(--muted);cursor:pointer;font-size:.82rem;transition:.3s;font-family:'Inter',sans-serif}
+.subnav button:hover{color:var(--gold);border-color:var(--gold)}
+.subnav button.on{background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;border-color:transparent;font-weight:700}
+.ppd-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:14px 0}
+.ppd-key{font-family:'JetBrains Mono',monospace;cursor:pointer;border-radius:14px;padding:18px 8px 14px;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--border);transition:.25s}
+.ppd-key .k-en{display:block;font-size:1.5rem;font-weight:700;color:var(--cyan);text-shadow:0 0 12px rgba(0,243,255,.5)}
+.ppd-key .k-es{display:block;font-size:.62rem;letter-spacing:.06em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+.ppd-key:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 10px 26px rgba(0,243,255,.15)}
+.ppd-key.sel{border-color:var(--magenta);background:rgba(255,47,214,.14);box-shadow:0 0 22px rgba(255,47,214,.4)}
+.ppd-key.sel .k-en{color:#fff;text-shadow:0 0 14px var(--magenta)}
+.ppd-display{background:rgba(0,0,0,.45);border:1px solid rgba(0,243,255,.3);border-radius:18px;padding:26px;margin-top:20px}
+.ppd-d-word{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);color:var(--cyan);text-shadow:0 0 22px rgba(0,243,255,.6);line-height:1}
+.ppd-d-es{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--gold);margin-top:8px}
+.ppd-d-note{color:var(--muted);font-size:.92rem;margin-top:10px}
+.ppd-d-note b{color:var(--text)}
+.ppd-d-ex{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--emerald);margin-top:10px}
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.pair-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:18px;transition:.3s}
+.pair-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 34px rgba(255,215,0,.12)}
+.pair-vs{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pair-word{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;padding:7px 12px;border-radius:9px;border:1px solid rgba(0,243,255,.4);color:var(--cyan);background:rgba(0,243,255,.06)}
+.pair-word.mg{border-color:rgba(255,47,214,.45);color:var(--magenta);background:rgba(255,47,214,.06)}
+.vs{font-family:'Orbitron',sans-serif;font-weight:700;color:var(--gold);font-size:.75rem;letter-spacing:.15em}
+.pair-card .mean{font-size:.82rem;color:var(--muted);margin:4px 0}
+.pair-card .mean b{color:var(--text)}
+.pair-card .ex{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--gold);margin-top:8px}
+.decoder{background:rgba(0,0,0,.45);border:1px solid rgba(255,47,214,.35);border-radius:20px;padding:28px;margin-top:16px}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.chip{font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--cyan);cursor:pointer;transition:.25s;font-size:.9rem}
+.chip:hover{border-color:var(--cyan)}
+.chip.sel{border-color:var(--magenta);background:rgba(255,47,214,.15);color:#fff}
+.pat{font-family:'JetBrains Mono',monospace;padding:8px 13px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--gold);cursor:pointer;transition:.25s;font-size:.82rem}
+.pat:hover{border-color:var(--gold)}
+.pat.sel{border-color:var(--emerald);background:rgba(0,255,157,.14);color:var(--emerald)}
+.result-panel{background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:16px}
+.r-form{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.r-mean{color:var(--muted);font-size:.92rem;margin-top:8px}
+.r-mean strong{color:var(--emerald)}
+.r-ex{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--emerald);margin-top:8px}
+.hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.hack-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:20px;transition:.3s}
+.hack-card:hover{transform:translateY(-5px);border-color:var(--magenta)}
+.hack-card .big{font-size:1.8rem;display:block;margin-bottom:10px}
+.hack-card h4{font-family:'Orbitron',sans-serif;font-size:.95rem;color:var(--gold);margin-bottom:8px}
+.hack-card p{font-size:.86rem;color:var(--muted)}
+footer{text-align:center;padding:36px 20px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border);margin-top:30px}
+@media(max-width:768px){
+  .bottom-nav{flex-direction:column}
+  .btn-nav{width:100%;justify-content:center}
+  .hub-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="logo" onclick="showView('hub')">⚡ SHOCKING-NEURAL</span>
+    <span class="spacer"></span>
+    <button class="btn-home" onclick="showView('hub')">🏠 Hub de Elementos</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- HUB -->
+<div class="view active" id="view-hub">
+  <div class="hub-head">
+    <h1>Los 7 Elementos Determinantes</h1>
+    <p>La arquitectura oculta del inglés. No memorices reglas: domina el sistema operativo del idioma. Haz clic en cada módulo.</p>
+  </div>
+  <div class="hub-grid">
+    <div class="element-card" onclick="showView('sustantivos')"><div class="card-icon">📦</div><h3 class="card-title">1. Sustantivos</h3><p class="card-desc">La base de todo. Entidades, objetos e ideas. El inglés piensa en sustantivos, no en verbos.</p></div>
+    <div class="element-card" onclick="showView('adjetivos')"><div class="card-icon">🎨</div><h3 class="card-title">2. Adjetivos</h3><p class="card-desc">Cualidades y rasgos. Sin género ni plural, a diferencia del español.</p></div>
+    <div class="element-card" onclick="showView('adverbios')"><div class="card-icon">⚡</div><h3 class="card-title">3. Adverbios</h3><p class="card-desc">Modo, grado y frecuencia. Domina la terminación "-ly" y sus posiciones.</p></div>
+    <div class="element-card" onclick="showView('pronombres')"><div class="card-icon">👤</div><h3 class="card-title">4. Pronombres Personales</h3><p class="card-desc">Los activadores ineludibles de la acción. Teclado interactivo + neuro-decodificador.</p></div>
+    <div class="element-card" onclick="showView('prep-base')"><div class="card-icon">📍</div><h3 class="card-title">5. Preposiciones</h3><p class="card-desc">IN / AT / ON + tiempo + movimiento. Tres sub-módulos conectados.</p></div>
+    <div class="element-card soon"><div class="card-icon">⚙️</div><h3 class="card-title">6. Palabras Auxiliares</h3><p class="card-desc">El soporte estructural de las oraciones. (Próximamente)</p></div>
+    <div class="element-card soon"><div class="card-icon">🛡️</div><h3 class="card-title">7. Palabras Modales</h3><p class="card-desc">Posibilidad, obligación y permiso. (Próximamente)</p></div>
+  </div>
+</div>
+
+<!-- SUSTANTIVOS -->
+<div class="view" id="view-sustantivos" style="--accent:#00F3FF">
+  <div class="module-header"><h1>📦 Sustantivos (Nouns)</h1><p>La base de la lógica inglesa. Entidades, objetos, lugares, eventos e ideas abstractas.</p></div>
+  <div class="content-block">
+    <h2>🧠 Concepto Neurocognitivo</h2>
+    <p>Los sustantivos se usan para referirse a:</p>
+    <ul><li><strong>Personas:</strong> teacher, student, doctor</li><li><strong>Animales:</strong> dog, cat, elephant</li><li><strong>Cosas:</strong> table, computer, car</li><li><strong>Eventos:</strong> party, meeting, concert</li><li><strong>Lugares:</strong> city, park, restaurant</li><li><strong>Ideas abstractas:</strong> love, freedom, happiness</li></ul>
+    <div class="highlight-box"><strong>🎯 Regla de Oro NBF:</strong> A diferencia del español, los sustantivos en inglés <strong>NO tienen género</strong>.</div>
+  </div>
+  <div class="content-block">
+    <h2>📐 Plural Nouns</h2>
+    <h3>1. Regla General (-s / -es)</h3>
+    <div class="example-box"><div class="en">book → books <button class="audio-btn" onclick="speak('books')">🔊</button></div><div class="es">libro → libros</div></div>
+    <div class="example-box"><div class="en">car → cars <button class="audio-btn" onclick="speak('cars')">🔊</button></div><div class="es">coche → coches</div></div>
+    <h3>2. Consonante + "y" → "i" + "es"</h3>
+    <div class="example-box"><div class="en">city → cities <button class="audio-btn" onclick="speak('cities')">🔊</button></div><div class="es">ciudad → ciudades</div></div>
+    <div class="example-box"><div class="en">baby → babies <button class="audio-btn" onclick="speak('babies')">🔊</button></div><div class="es">bebé → bebés</div></div>
+    <h3>3. Terminados en "f" / "fe" → "v" + "es"</h3>
+    <div class="example-box"><div class="en">leaf → leaves <button class="audio-btn" onclick="speak('leaves')">🔊</button></div><div class="es">hoja → hojas</div></div>
+    <div class="example-box"><div class="en">wife → wives <button class="audio-btn" onclick="speak('wives')">🔊</button></div><div class="es">esposa → esposas</div></div>
+    <div class="example-box"><div class="en">knife → knives <button class="audio-btn" onclick="speak('knives')">🔊</button></div><div class="es">cuchillo → cuchillos</div></div>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Práctica Interactiva</h2>
+    <h3>1. ¿Plural de "city"?</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'s1')">Citys</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'s1')">Cities</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'s1')">Cites</button>
+    <div class="feedback" id="s1"></div>
+    <h3>2. ¿Plural de "leaf"?</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'s2')">Leafs</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'s2')">Leaves</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'s2')">Leafes</button>
+    <div class="feedback" id="s2"></div>
+    <h3>3. ¿Cuál es un sustantivo de lugar?</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'s3')">Beautiful</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'s3')">Restaurant</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'s3')">Quickly</button>
+    <div class="feedback" id="s3"></div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('hub')">← Hub</button><button class="btn-nav btn-next" onclick="showView('adjetivos')">Siguiente: Adjetivos →</button></div>
+</div>
+
+<!-- ADJETIVOS -->
+<div class="view" id="view-adjetivos" style="--accent:#9D4EDD">
+  <div class="module-header"><h1>🎨 Adjetivos (Adjectives)</h1><p>Palabras que indican cualidades, rasgos y propiedades de los sustantivos.</p></div>
+  <div class="content-block">
+    <h2>🧠 Concepto</h2>
+    <p>Un adjetivo acompaña y modifica al nombre. Puede ampliar, complementar o cuantificar su tamaño.</p>
+    <div class="example-box"><div class="en">A beautiful house <button class="audio-btn" onclick="speak('A beautiful house')">🔊</button></div><div class="es">Una casa hermosa</div></div>
+  </div>
+  <div class="content-block">
+    <h2>📐 Reglas de Oro</h2>
+    <h3>1. No tienen género</h3>
+    <div class="example-box"><div class="en">The happy boy <button class="audio-btn" onclick="speak('The happy boy')">🔊</button></div><div class="es">El niño feliz</div></div>
+    <div class="example-box"><div class="en">The happy girl <button class="audio-btn" onclick="speak('The happy girl')">🔊</button></div><div class="es">La niña feliz (no cambia)</div></div>
+    <h3>2. No tienen forma plural</h3>
+    <div class="example-box"><div class="en">The red cars <button class="audio-btn" onclick="speak('The red cars')">🔊</button></div><div class="es">Los coches rojos (no "reds")</div></div>
+    <div class="highlight-box"><strong>⚠️ Excepción:</strong> los demostrativos (this/that/these/those) y cuantitativos (many/much) sí distinguen singular/plural.</div>
+    <h3>3. Posición: siempre ANTES del sustantivo</h3>
+    <div class="example-box"><div class="en">A <strong>beautiful</strong> house <button class="audio-btn" onclick="speak('A beautiful house')">🔊</button></div><div class="es">✅ Correcto</div></div>
+    <div class="example-box"><div class="en">A house beautiful</div><div class="es" style="color:var(--error)">❌ Error de traducción literal</div></div>
+    <h3>4. Múltiples adjetivos juntos</h3>
+    <div class="example-box"><div class="en">A big, old, wooden table <button class="audio-btn" onclick="speak('A big old wooden table')">🔊</button></div><div class="es">Una mesa grande, vieja y de madera</div></div>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Práctica Interactiva</h2>
+    <h3>1. Posición del adjetivo</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'a1')">The car red is fast.</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'a1')">The red car is fast.</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'a1')">The reds cars are fast.</button>
+    <div class="feedback" id="a1"></div>
+    <h3>2. ¿"Las casas grandes"?</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'a2')">The bigs houses</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'a2')">The big houses</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'a2')">The houses big</button>
+    <div class="feedback" id="a2"></div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('sustantivos')">← Sustantivos</button><button class="btn-nav btn-next" onclick="showView('adverbios')">Siguiente: Adverbios →</button></div>
+</div>
+
+<!-- ADVERBIOS -->
+<div class="view" id="view-adverbios" style="--accent:#00FF9D">
+  <div class="module-header"><h1>⚡ Adverbios (Adverbs)</h1><p>Modifican la acción, el grado o la frecuencia. El cómo, dónde y cuándo.</p></div>
+  <div class="content-block">
+    <h2>🧠 Concepto</h2>
+    <p>Un adverbio acompaña a palabras activadas como "verbo" para modificar su interpretación. También modifica adjetivos, nombres u otros adverbios.</p>
+    <div class="example-box"><div class="en">She speaks quickly. <button class="audio-btn" onclick="speak('She speaks quickly')">🔊</button></div><div class="es">Ella habla rápido.</div></div>
+  </div>
+  <div class="content-block">
+    <h2>📐 Reglas de Formación</h2>
+    <h3>1. General: + "-ly" (= "-mente")</h3>
+    <div class="example-box"><div class="en">easy → easily <button class="audio-btn" onclick="speak('easily')">🔊</button></div><div class="es">fácil → fácilmente</div></div>
+    <div class="example-box"><div class="en">happy → happily <button class="audio-btn" onclick="speak('happily')">🔊</button></div><div class="es">alegre → alegremente</div></div>
+    <h3>2. "-ic" → "-ically"</h3>
+    <div class="example-box"><div class="en">automatic → automatically <button class="audio-btn" onclick="speak('automatically')">🔊</button></div><div class="es">automático → automáticamente</div></div>
+    <div class="example-box"><div class="en">tragic → tragically <button class="audio-btn" onclick="speak('tragically')">🔊</button></div><div class="es">trágico → trágicamente</div></div>
+    <h3>3. "-le" → "-ly"</h3>
+    <div class="example-box"><div class="en">terrible → terribly <button class="audio-btn" onclick="speak('terribly')">🔊</button></div><div class="es">terrible → terriblemente</div></div>
+    <div class="example-box"><div class="en">incredible → incredibly <button class="audio-btn" onclick="speak('incredibly')">🔊</button></div><div class="es">increíble → increíblemente</div></div>
+    <h3>4. Irregulares (sin "-ly")</h3>
+    <div class="example-box"><div class="en">hard <button class="audio-btn" onclick="speak('He works hard')">🔊</button></div><div class="es">He works hard. (Él trabaja duro)</div></div>
+    <div class="example-box"><div class="en">fast <button class="audio-btn" onclick="speak('He runs fast')">🔊</button></div><div class="es">He runs fast. (Él corre rápido)</div></div>
+  </div>
+  <div class="content-block">
+    <h2>🗂️ Tipos y Posiciones</h2>
+    <h3>1. Tiempo (¿cuándo?)</h3>
+    <p><em>today, tomorrow, last week, already, still, soon, yet, now, later…</em> Van al principio o al final.</p>
+    <div class="example-box"><div class="en">We went to Paris last year. <button class="audio-btn" onclick="speak('We went to Paris last year')">🔊</button></div><div class="es">Fuimos a París el año pasado.</div></div>
+    <div class="highlight-box"><strong>⚠️</strong> "Yet" siempre al final. "Still" delante del verbo, excepto con "to be" (detrás): <em>I am still waiting.</em></div>
+    <h3>2. Lugar (¿dónde?)</h3>
+    <p><em>here, there, everywhere, nowhere…</em> Después del objeto o del verbo.</p>
+    <div class="example-box"><div class="en">Is she here? <button class="audio-btn" onclick="speak('Is she here')">🔊</button></div><div class="es">¿Está ella aquí?</div></div>
+    <h3>3. Grado (¿en qué medida?)</h3>
+    <p><em>very, really, almost, hardly, quite, barely…</em> Delante de la palabra que modifican.</p>
+    <div class="example-box"><div class="en">He was almost late. <button class="audio-btn" onclick="speak('He was almost late')">🔊</button></div><div class="es">Casi llegó tarde.</div></div>
+    <h3>4. Modo (¿cómo?)</h3>
+    <p><em>loudly, carefully, softly, beautifully, fast, hard…</em> Detrás del objeto directo; si no hay objeto, detrás del verbo.</p>
+    <div class="example-box"><div class="en">You speak English perfectly. <button class="audio-btn" onclick="speak('You speak English perfectly')">🔊</button></div><div class="es">Hablas inglés perfectamente.</div></div>
+    <h3>5. Frecuencia (¿con qué frecuencia?)</h3>
+    <p><em>often, usually, sometimes, rarely, never…</em> Delante del verbo, excepto "to be" (detrás).</p>
+    <div class="example-box"><div class="en">She usually wears black. <button class="audio-btn" onclick="speak('She usually wears black')">🔊</button></div><div class="es">Normalmente lleva ropa negra.</div></div>
+    <div class="example-box"><div class="en">They are frequently late. <button class="audio-btn" onclick="speak('They are frequently late')">🔊</button></div><div class="es">Frecuentemente llegan tarde.</div></div>
+    <div class="warning-box"><strong>🚨 WARNING NBF:</strong> Los adverbios NUNCA van entre el verbo y el objeto.<br>❌ You speak perfectly English.<br>✅ You speak English perfectly.</div>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Práctica Interactiva</h2>
+    <h3>1. Posición del adverbio de modo</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'v1')">I speak perfectly English.</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'v1')">I speak English perfectly.</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'v1')">I perfectly speak English.</button>
+    <div class="feedback" id="v1"></div>
+    <h3>2. Adverbio de "terrible"</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'v2')">Terriblely</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'v2')">Terribly</button>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'v2')">Terriblically</button>
+    <div class="feedback" id="v2"></div>
+    <h3>3. "always" con "to be"</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'v3')">She always is late.</button>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'v3')">She is always late.</button>
+    <div class="feedback" id="v3"></div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('adjetivos')">← Adjetivos</button><button class="btn-nav btn-next" onclick="showView('pronombres')">Siguiente: Pronombres →</button></div>
+</div>
+
+<!-- PRONOMBRES -->
+<div class="view" id="view-pronombres" style="--accent:#FF2FD6">
+  <div class="module-header"><h1>👤 Pronombres Personales</h1><p>Los activadores ineludibles de la acción. El choque en el cerebro hispano.</p></div>
+  <div class="content-block">
+    <h2>⌨️ Teclado de Pronombres (PPD)</h2>
+    <p>Pulsa cada tecla para escuchar la pronunciación y ver su función neurocognitiva.</p>
+    <h3>Singular</h3>
+    <div class="ppd-keys" id="ppdSing"></div>
+    <h3>Plural</h3>
+    <div class="ppd-keys" id="ppdPlur"></div>
+    <div class="ppd-display">
+      <div class="ppd-d-word" id="ppdWord">I</div>
+      <div class="ppd-d-es" id="ppdEs">= Yo · 1ª persona del singular</div>
+      <div class="ppd-d-note" id="ppdNote"><b>Subject pronoun (directo):</b> tiene función de sujeto y la facultad de convertir palabras en verbos.</div>
+      <div class="ppd-d-ex" id="ppdEx">Ejemplo: I need water.</div>
+      <button class="audio-btn" style="margin-top:12px" onclick="speak(document.getElementById('ppdEx').textContent.replace('Ejemplo: ',''))">🔊</button>
+    </div>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Contracción VS Posesivo</h2>
+    <p>El oído no distingue estas formas. El <strong>patrón</strong> sí.</p>
+    <div class="pair-grid" id="pairsGrid"></div>
+  </div>
+  <div class="content-block">
+    <h2>🔑 La Regla del Apóstrofo</h2>
+    <div class="highlight-box"><strong>Regla de oro:</strong> si hay apóstrofo ( ' ) en estas formas cortas, casi siempre es una <strong>contracción</strong>, no un posesivo. Los posesivos normalmente <strong>no llevan apóstrofo</strong>. Excepción: <strong>one's</strong>.</div>
+    <div class="pair-grid">
+      <div class="pair-card"><h3 style="color:var(--gold);margin-top:0">⚡ Con apóstrofo → CONTRACCIÓN</h3><p style="font-family:'JetBrains Mono';font-size:.85rem;color:var(--muted)">he's = he is/has · she's · it's · you're = you are · they're · who's · we're · I'll = I will · I've = I have · I'd = I had/would</p></div>
+      <div class="pair-card"><h3 style="color:var(--cyan);margin-top:0">🛡 Sin apóstrofo → POSESIVO</h3><p style="font-family:'JetBrains Mono';font-size:.85rem;color:var(--muted)">my · your · his · her · its · our · their · mine · yours · hers · ours · theirs</p></div>
+    </div>
+  </div>
+  <div class="content-block">
+    <h2>🧠 Neuro-Decodificador Interactivo</h2>
+    <p>1️⃣ Elige la forma que "oíste" → 2️⃣ Elige qué palabra viene después → 3️⃣ Descubre la interpretación y escúchala.</p>
+    <div class="decoder">
+      <div class="chip-row" id="formChips"></div>
+      <div class="chip-row" id="patternChips"><span style="color:var(--muted);font-family:'JetBrains Mono';font-size:.8rem">← selecciona primero una forma…</span></div>
+      <div class="result-panel">
+        <div class="r-form" id="rForm">Esperando señal…</div>
+        <div class="r-mean" id="rMean">Selecciona una forma y un patrón para recibir la interpretación correcta.</div>
+        <div class="r-ex" id="rEx"></div>
+        <button class="audio-btn" style="margin-top:12px" id="replayBtn">🔊</button>
+      </div>
+    </div>
+    <div class="nbf-box" style="margin-top:20px"><strong>🧩 La ventaja neurocognitiva:</strong> no necesitas "adivinar" la palabra, sino reconocer la <strong>posición y función de la siguiente palabra</strong>. <em>It's beautiful</em> → it's + adjetivo ⇒ it is. <em>Its color is red</em> → its + sustantivo ⇒ posesivo. <strong>El orden es más fiable que el sonido.</strong></div>
+  </div>
+  <div class="content-block">
+    <h2>🎯 English Hacks & Warnings</h2>
+    <div class="hack-grid">
+      <div class="hack-card"><span class="big">⚡</span><h4>HACK #1 — Apóstrofo</h4><p>Apóstrofo = contracción; sin apóstrofo = posesivo. Excepción: one's.</p></div>
+      <div class="hack-card"><span class="big">👂</span><h4>WARNING — El oído no basta</h4><p>No distingues it's/its, you're/your, he's/his por sonido. Lo resuelve el patrón sintáctico.</p></div>
+      <div class="hack-card"><span class="big">🔮</span><h4>HACK #2 — Predice, no traduzcas</h4><p>Pregunta "¿qué tipo de palabra viene después?". La predicción estructural resuelve la ambigüedad.</p></div>
+      <div class="hack-card"><span class="big">🧬</span><h4>HACK #3 — Forma, no sonido</h4><p>'d + forma base → would · 'd + participio → had. Depende de la forma gramatical, no de regular/irregular.</p></div>
+    </div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('adverbios')">← Adverbios</button><button class="btn-nav btn-next" onclick="showView('prep-base')">Siguiente: Preposiciones →</button></div>
+</div>
+
+<!-- PREPOSICIONES BASE -->
+<div class="view" id="view-prep-base" style="--accent:#FFD700">
+  <div class="subnav">
+    <button class="on" onclick="showView('prep-base')">📍 Base IN/AT/ON</button>
+    <button onclick="showView('prep-tiempo')">⏰ Tiempo</button>
+    <button onclick="showView('prep-mov')">🚶 Movimiento</button>
+  </div>
+  <div class="module-header"><h1>📍 Preposiciones (Prepositions)</h1><p>Complementos que otorgan valor verbal. Clave para el cerebro hispano.</p></div>
+  <div class="content-block">
+    <h2>🧠 Concepto Neurocognitivo</h2>
+    <p>Las preposiciones son de los aspectos que más cuestan a los hispanohablantes. Su relevancia está ligada a la <strong>ausencia de verbos naturales</strong>. Forman parte de los siete elementos determinantes: otorgan un valor verbal que en español está en el verbo.</p>
+    <div class="warning-box"><strong>⚠️ Regla de Oro NBF:</strong> NO deben traducirse ni inferirse por contexto. Memoriza sus variaciones según sean de <strong>lugar, movimiento o tiempo</strong>.</div>
+    <div class="highlight-box"><strong>📌</strong> Siempre van seguidas de un nombre funcionando como sustantivo (no un verbo activado, salvo la forma -ing).</div>
+  </div>
+  <div class="content-block">
+    <h2>🔑 IN / AT / ON</h2>
+    <h3>📦 IN — dentro de / en</h3>
+    <p><strong>Lugar:</strong> espacios cerrados/abiertos, interior físico, lugares geográficos.</p>
+    <div class="example-box"><div class="en">The book is in the bag. <button class="audio-btn" onclick="speak('The book is in the bag')">🔊</button></div><div class="es">El libro está dentro de la bolsa.</div></div>
+    <div class="example-box"><div class="en">She lives in Mexico. <button class="audio-btn" onclick="speak('She lives in Mexico')">🔊</button></div><div class="es">Ella vive en México.</div></div>
+    <p><strong>Tiempo:</strong> meses, años, épocas, partes del día.</p>
+    <div class="example-box"><div class="en">I was born in 1990. <button class="audio-btn" onclick="speak('I was born in 1990')">🔊</button></div><div class="es">Nací en 1990.</div></div>
+    <div class="example-box"><div class="en">I work in the morning. <button class="audio-btn" onclick="speak('I work in the morning')">🔊</button></div><div class="es">Trabajo en la mañana.</div></div>
+    <h3>📍 AT — en / a / cerca de</h3>
+    <p><strong>Lugar:</strong> edificios, eventos, top/bottom/the end of, después de arrive (lugares específicos).</p>
+    <div class="nbf-box"><strong>🧠 Contraste con IN:</strong> AT concibe el lugar de forma amplia/general o como punto de referencia. "At the university" = idea global; "in the art room" = espacio físico delimitado dentro de ella.</div>
+    <div class="example-box"><div class="en">She is at the university. <button class="audio-btn" onclick="speak('She is at the university')">🔊</button></div><div class="es">Ella está en la universidad (idea general).</div></div>
+    <div class="example-box"><div class="en">We met at the party. <button class="audio-btn" onclick="speak('We met at the party')">🔊</button></div><div class="es">Nos conocimos en la fiesta.</div></div>
+    <p><strong>Tiempo:</strong> horas y fiestas.</p>
+    <div class="example-box"><div class="en">The meeting is at 9 AM. <button class="audio-btn" onclick="speak('The meeting is at 9 AM')">🔊</button></div><div class="es">La reunión es a las 9.</div></div>
+    <h3>📄 ON — sobre / encima de</h3>
+    <p><strong>Lugar:</strong> superficies (mesas, suelos, paredes), transporte público, pisos de edificios.</p>
+    <div class="example-box"><div class="en">The cup is on the table. <button class="audio-btn" onclick="speak('The cup is on the table')">🔊</button></div><div class="es">La taza está sobre la mesa.</div></div>
+    <div class="example-box"><div class="en">She is on the bus. <button class="audio-btn" onclick="speak('She is on the bus')">🔊</button></div><div class="es">Ella está en el autobús.</div></div>
+    <p><strong>Tiempo:</strong> días de la semana, fechas.</p>
+    <div class="example-box"><div class="en">I work on Mondays. <button class="audio-btn" onclick="speak('I work on Mondays')">🔊</button></div><div class="es">Trabajo los lunes.</div></div>
+  </div>
+  <div class="content-block">
+    <h2>📊 Tabla Comparativa</h2>
+    <table class="tbl"><tr><th>Prep.</th><th>Lugar</th><th>Tiempo</th></tr>
+    <tr><td><strong>IN</strong></td><td>Dentro, países, ciudades</td><td>Meses, años, épocas</td></tr>
+    <tr><td><strong>AT</strong></td><td>Puntos, edificios, eventos</td><td>Horas, fiestas</td></tr>
+    <tr><td><strong>ON</strong></td><td>Superficies, transporte, pisos</td><td>Días, fechas</td></tr></table>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Práctica Interactiva</h2>
+    <h3>1. "The keys are ___ the table."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'p1')">in</button><button class="quiz-option" onclick="checkQuiz(this,false,'p1')">at</button><button class="quiz-option" onclick="checkQuiz(this,true,'p1')">on</button><div class="feedback" id="p1"></div>
+    <h3>2. "The meeting is ___ 3 PM."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'p2')">in</button><button class="quiz-option" onclick="checkQuiz(this,true,'p2')">at</button><button class="quiz-option" onclick="checkQuiz(this,false,'p2')">on</button><div class="feedback" id="p2"></div>
+    <h3>3. "She lives ___ Canada."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'p3')">in</button><button class="quiz-option" onclick="checkQuiz(this,false,'p3')">at</button><button class="quiz-option" onclick="checkQuiz(this,false,'p3')">on</button><div class="feedback" id="p3"></div>
+    <h3>4. "I study English ___ Fridays."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'p4')">in</button><button class="quiz-option" onclick="checkQuiz(this,false,'p4')">at</button><button class="quiz-option" onclick="checkQuiz(this,true,'p4')">on</button><div class="feedback" id="p4"></div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('pronombres')">← Pronombres</button><button class="btn-nav btn-next" onclick="showView('prep-tiempo')">Siguiente: Tiempo →</button></div>
+</div>
+
+<!-- PREP TIEMPO -->
+<div class="view" id="view-prep-tiempo" style="--accent:#FFD700">
+  <div class="subnav">
+    <button onclick="showView('prep-base')">📍 Base IN/AT/ON</button>
+    <button class="on" onclick="showView('prep-tiempo')">⏰ Tiempo</button>
+    <button onclick="showView('prep-mov')">🚶 Movimiento</button>
+  </div>
+  <div class="module-header"><h1>⏰ Preposiciones de Tiempo</h1><p>Indican cuándo sucedió algo. BEFORE, AFTER, DURING, FOR.</p></div>
+  <div class="content-block">
+    <h2>⏮️ BEFORE — antes / antes de</h2>
+    <div class="example-box"><div class="en">Call me before one. <button class="audio-btn" onclick="speak('Call me before one')">🔊</button></div><div class="es">Llámame antes de la una.</div></div>
+    <div class="example-box"><div class="en">They arrived before me. <button class="audio-btn" onclick="speak('They arrived before me')">🔊</button></div><div class="es">Llegaron antes que yo.</div></div>
+  </div>
+  <div class="content-block">
+    <h2>⏭️ AFTER — después / tras</h2>
+    <div class="example-box"><div class="en">We will see you after the movie. <button class="audio-btn" onclick="speak('We will see you after the movie')">🔊</button></div><div class="es">Te veremos después de la película.</div></div>
+    <div class="example-box"><div class="en">I arrived after them. <button class="audio-btn" onclick="speak('I arrived after them')">🔊</button></div><div class="es">Llegué después de ellos.</div></div>
+  </div>
+  <div class="content-block">
+    <h2>⏳ DURING — durante</h2>
+    <div class="example-box"><div class="en">Don't talk during the movie. <button class="audio-btn" onclick="speak('Dont talk during the movie')">🔊</button></div><div class="es">No hables durante la película.</div></div>
+    <div class="example-box"><div class="en">He fell asleep during the class. <button class="audio-btn" onclick="speak('He fell asleep during the class')">🔊</button></div><div class="es">Se durmió durante la clase.</div></div>
+  </div>
+  <div class="content-block">
+    <h2>📅 FOR — durante / por (período)</h2>
+    <div class="example-box"><div class="en">I lived in England for three years. <button class="audio-btn" onclick="speak('I lived in England for three years')">🔊</button></div><div class="es">Viví en Inglaterra durante tres años.</div></div>
+    <div class="example-box"><div class="en">We waited for two hours. <button class="audio-btn" onclick="speak('We waited for two hours')">🔊</button></div><div class="es">Esperamos dos horas.</div></div>
+    <div class="highlight-box"><strong>🔑 DURING vs FOR:</strong> DURING + evento ("during the movie"); FOR + cantidad de tiempo ("for two hours").</div>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Práctica Interactiva</h2>
+    <h3>1. "I brush my teeth ___ I go to bed."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'t1')">before</button><button class="quiz-option" onclick="checkQuiz(this,false,'t1')">after</button><div class="feedback" id="t1"></div>
+    <h3>2. "She slept ___ the entire flight."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'t2')">during</button><button class="quiz-option" onclick="checkQuiz(this,false,'t2')">for</button><div class="feedback" id="t2"></div>
+    <h3>3. "They have been married ___ 20 years."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'t3')">during</button><button class="quiz-option" onclick="checkQuiz(this,true,'t3')">for</button><div class="feedback" id="t3"></div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('prep-base')">← Base</button><button class="btn-nav btn-next" onclick="showView('prep-mov')">Siguiente: Movimiento →</button></div>
+</div>
+
+<!-- PREP MOVIMIENTO -->
+<div class="view" id="view-prep-mov" style="--accent:#FFD700">
+  <div class="subnav">
+    <button onclick="showView('prep-base')">📍 Base IN/AT/ON</button>
+    <button onclick="showView('prep-tiempo')">⏰ Tiempo</button>
+    <button class="on" onclick="showView('prep-mov')">🚶 Movimiento</button>
+  </div>
+  <div class="module-header"><h1>🚶 Preposiciones de Movimiento</h1><p>Muestran movimiento de un lugar a otro. Otorgan valores que el cerebro hispano resuelve con verbos.</p></div>
+  <div class="content-block">
+    <h2>🧠 Enfoque NBF</h2>
+    <div class="nbf-box">Estas preposiciones otorgan valores que para el cerebro hispano son verbos: atravesar, pasar, subir, bajar, cruzar, entrar, quitar. Se usan <strong>después del verbo activado</strong>.</div>
+  </div>
+  <div class="content-block">
+    <h2>➡️ TO — a / hacia</h2>
+    <div class="example-box"><div class="en">I'm going to the store. <button class="audio-btn" onclick="speak('Im going to the store')">🔊</button></div><div class="es">Voy a la tienda.</div></div>
+    <h2>↔️ ACROSS — al otro lado de</h2>
+    <div class="example-box"><div class="en">We swam across the river. <button class="audio-btn" onclick="speak('We swam across the river')">🔊</button></div><div class="es">Nadamos al otro lado del río.</div></div>
+    <h2>↗️ ALONG — a lo largo de</h2>
+    <div class="example-box"><div class="en">We walked along the beach. <button class="audio-btn" onclick="speak('We walked along the beach')">🔊</button></div><div class="es">Caminamos a lo largo de la playa.</div></div>
+    <h2>🔄 AROUND — alrededor de</h2>
+    <div class="example-box"><div class="en">The children ran around the tree. <button class="audio-btn" onclick="speak('The children ran around the tree')">🔊</button></div><div class="es">Los niños corrieron alrededor del árbol.</div></div>
+    <h2>⬇️ DOWN — hacia abajo</h2>
+    <div class="example-box"><div class="en">She walked down the stairs. <button class="audio-btn" onclick="speak('She walked down the stairs')">🔊</button></div><div class="es">Ella bajó las escaleras.</div></div>
+    <h2>🚪 INTO — dentro de (movimiento)</h2>
+    <div class="example-box"><div class="en">He jumped into the pool. <button class="audio-btn" onclick="speak('He jumped into the pool')">🔊</button></div><div class="es">Saltó dentro de la alberca.</div></div>
+    <h2>🔙 OFF — fuera de / más distante</h2>
+    <div class="example-box"><div class="en">She got off the bus. <button class="audio-btn" onclick="speak('She got off the bus')">🔊</button></div><div class="es">Se bajó del autobús.</div></div>
+    <h2>⬆️ ONTO — sobre (movimiento hacia)</h2>
+    <div class="example-box"><div class="en">The cat jumped onto the table. <button class="audio-btn" onclick="speak('The cat jumped onto the table')">🔊</button></div><div class="es">El gato saltó sobre la mesa.</div></div>
+    <h2>🌉 OVER — por encima de</h2>
+    <div class="example-box"><div class="en">He jumped over the fence. <button class="audio-btn" onclick="speak('He jumped over the fence')">🔊</button></div><div class="es">Saltó por encima de la cerca.</div></div>
+    <h2>➡️ PAST — por delante de</h2>
+    <div class="example-box"><div class="en">She walked past the store. <button class="audio-btn" onclick="speak('She walked past the store')">🔊</button></div><div class="es">Caminó por delante de la tienda.</div></div>
+    <h2>🕳️ THROUGH — a través de</h2>
+    <div class="example-box"><div class="en">We walked through the tunnel. <button class="audio-btn" onclick="speak('We walked through the tunnel')">🔊</button></div><div class="es">Caminamos a través del túnel.</div></div>
+    <h2>🎯 TOWARD(S) — hacia</h2>
+    <div class="example-box"><div class="en">She walked toward the door. <button class="audio-btn" onclick="speak('She walked toward the door')">🔊</button></div><div class="es">Caminó hacia la puerta.</div></div>
+    <h2>⬆️ UP — hacia arriba</h2>
+    <div class="example-box"><div class="en">She climbed up the mountain. <button class="audio-btn" onclick="speak('She climbed up the mountain')">🔊</button></div><div class="es">Subió la montaña.</div></div>
+  </div>
+  <div class="content-block">
+    <h2>⚡ Práctica Interactiva</h2>
+    <h3>1. "I'm going ___ the office."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'m1')">to</button><button class="quiz-option" onclick="checkQuiz(this,false,'m1')">across</button><button class="quiz-option" onclick="checkQuiz(this,false,'m1')">through</button><div class="feedback" id="m1"></div>
+    <h3>2. "We drove ___ the tunnel."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'m2')">over</button><button class="quiz-option" onclick="checkQuiz(this,true,'m2')">through</button><button class="quiz-option" onclick="checkQuiz(this,false,'m2')">onto</button><div class="feedback" id="m2"></div>
+    <h3>3. "She walked ___ the stairs." (arriba)</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,true,'m3')">up</button><button class="quiz-option" onclick="checkQuiz(this,false,'m3')">down</button><button class="quiz-option" onclick="checkQuiz(this,false,'m3')">off</button><div class="feedback" id="m3"></div>
+    <h3>4. "He swam ___ the river."</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'m4')">along</button><button class="quiz-option" onclick="checkQuiz(this,true,'m4')">across</button><button class="quiz-option" onclick="checkQuiz(this,false,'m4')">around</button><div class="feedback" id="m4"></div>
+    <h3>5. "The dog jumped ___ the car." (adentro)</h3>
+    <button class="quiz-option" onclick="checkQuiz(this,false,'m5')">onto</button><button class="quiz-option" onclick="checkQuiz(this,true,'m5')">into</button><button class="quiz-option" onclick="checkQuiz(this,false,'m5')">off</button><div class="feedback" id="m5"></div>
+  </div>
+  <div class="bottom-nav"><button class="btn-nav btn-prev" onclick="showView('prep-tiempo')">← Tiempo</button><button class="btn-nav btn-next" onclick="showView('hub')">Volver al Hub →</button></div>
+</div>
+
+</div>
+
+<footer>© 2026 Discovery MAX Neuroeducation · Método NBF · Toño Vicas<br>La ambigüedad se resuelve por el patrón, no por la palabra.</footer>
+
+<script>
+function showView(id){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+  var el=document.getElementById('view-'+id);
+  if(el){el.classList.add('active');}
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(window.speechSynthesis) speechSynthesis.cancel();
+}
+function speak(text){
+  if(!('speechSynthesis' in window)||!text)return;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=.9;u.pitch=1;
+  speechSynthesis.speak(u);
+}
+function checkQuiz(btn,isCorrect,fbId){
+  var fb=document.getElementById(fbId);
+  var opts=btn.parentElement.querySelectorAll('.quiz-option');
+  opts.forEach(function(o){o.disabled=true;o.style.cursor='default';});
+  if(isCorrect){
+    btn.classList.add('correct');
+    fb.innerHTML='✅ ¡Correcto!';
+    fb.style.background='rgba(0,255,157,.1)';fb.style.color='#00FF9D';
+    speak('Correct!');
+    fb.style.display='block';
+  }else{
+    btn.classList.add('wrong');
+    fb.textContent='❌ Incorrecto. Intenta de nuevo.';
+    fb.style.background='rgba(255,68,68,.1)';fb.style.color='#FF4444';
+    fb.style.display='block';
+    setTimeout(function(){
+      opts.forEach(function(o){o.disabled=false;o.style.cursor='pointer';o.classList.remove('wrong');});
+      fb.style.display='none';
+    },1800);
+  }
+}
+var PPD_SING=[
+ {en:"I",es:"Yo",pers:"1ª singular",note:"<b>Subject pronoun (directo):</b> función de sujeto y facultad de convertir palabras en verbos.",ex:"I need water."},
+ {en:"You",es:"Tú / Usted",pers:"2ª singular",note:"<b>\"Usted\" no existe en inglés:</b> la misma forma <i>you</i> cubre trato familiar y formal.",ex:"You are my friend."},
+ {en:"He",es:"Él",pers:"3ª singular",note:"<b>Subject pronoun (directo):</b> activa palabras base.",ex:"He books the hotel."},
+ {en:"She",es:"Ella",pers:"3ª singular",note:"<b>Subject pronoun (directo):</b> activa palabras base.",ex:"She books the hotel."},
+ {en:"It",es:"Eso / Ello (neutro)",pers:"3ª singular",note:"<b>En español no hay equivalente exacto</b> del sujeto neutro.",ex:"It is cold."}
+];
+var PPD_PLUR=[
+ {en:"We",es:"Nosotros/as",pers:"1ª plural",note:"<b>Subject pronoun (directo):</b> sujeto en plural.",ex:"We water the garden."},
+ {en:"You",es:"Ustedes",pers:"2ª plural",note:"Misma forma que el singular; el número se deduce por contexto.",ex:"You are ready."},
+ {en:"They",es:"Ellos / Ellas",pers:"3ª plural",note:"<b>Subject pronoun (directo):</b> sujeto plural sin marca de género.",ex:"They water the garden."}
+];
+function buildKeys(list,mountId){
+  var mount=document.getElementById(mountId);
+  list.forEach(function(p){
+    var b=document.createElement('button');
+    b.className='ppd-key';
+    b.innerHTML='<span class="k-en">'+p.en+'</span><span class="k-es">'+p.es+'</span>';
+    b.onclick=function(){
+      document.querySelectorAll('.ppd-key').forEach(function(k){k.classList.remove('sel');});
+      b.classList.add('sel');
+      speak(p.en);
+      document.getElementById('ppdWord').textContent=p.en;
+      document.getElementById('ppdEs').textContent='= '+p.es+' · '+p.pers;
+      document.getElementById('ppdNote').innerHTML=p.note;
+      document.getElementById('ppdEx').textContent='Ejemplo: '+p.ex;
+    };
+    mount.appendChild(b);
+  });
+}
+buildKeys(PPD_SING,'ppdSing');
+buildKeys(PPD_PLUR,'ppdPlur');
+var pairs=[
+ {a:"he's",b:"his",ma:"he is / he has",mb:"su, suyo (posesivo)",ex:"He's tired. / His car."},
+ {a:"she's",b:"her",ma:"she is / she has",mb:"la, le (objeto) / su (posesivo)",ex:"She's happy. / Her book."},
+ {a:"it's",b:"its",ma:"it is / it has",mb:"su (de ello) — posesivo",ex:"It's cold. / Its color is blue."},
+ {a:"you're",b:"your",ma:"you are",mb:"tu, tus (posesivo)",ex:"You're late. / Your phone."},
+ {a:"we're",b:"our",ma:"we are",mb:"nuestro (posesivo)",ex:"We're ready. / Our house."},
+ {a:"they're",b:"their",ma:"they are",mb:"su, sus (posesivo)",ex:"They're here. / Their children."},
+ {a:"who's",b:"whose",ma:"who is / who has",mb:"de quién, cuyo (posesivo)",ex:"Who's coming? / Whose book?"}
+];
+var pg=document.getElementById('pairsGrid');
+pairs.forEach(function(p){
+  var d=document.createElement('div');
+  d.className='pair-card';
+  d.innerHTML='<div class="pair-vs"><span class="pair-word">'+p.a+'</span><span class="vs">VS</span><span class="pair-word mg">'+p.b+'</span></div>'+
+   '<div class="mean"><b>'+p.a+'</b> → '+p.ma+'</div><div class="mean"><b>'+p.b+'</b> → '+p.mb+'</div><div class="ex">'+p.ex+'</div>';
+  pg.appendChild(d);
+});
+var decoder={
+ "it's":[["+ adjetivo","it is","It's cold."],["+ participio","it is (estado) o it has (perfect)","It's broken. / It's finished."],["+ been + participio","it has","It's been repaired."]],
+ "its":[["+ sustantivo","adjetivo posesivo","Its color is red."]],
+ "he's":[["+ adjetivo","he is","He's happy."],["+ verbo -ing","he is","He's working."],["+ participio","he is o he has","He's injured. / He's arrived."]],
+ "his":[["+ sustantivo","adjetivo posesivo","His car."],["después de be","pronombre posesivo","The car is his."]],
+ "you're":[["+ adjetivo","you are","You're late."],["+ verbo -ing","you are","You're studying."]],
+ "your":[["+ sustantivo","adjetivo posesivo","Your book."]],
+ "I'd":[["+ forma base","I would (modal)","I'd like some coffee."],["+ participio","I had (past perfect)","I'd finished my work."],["+ been","I had","I'd been waiting."]],
+ "they're":[["+ adjetivo / -ing","they are","They're here."]],
+ "their":[["+ sustantivo","adjetivo posesivo","Their children."]],
+ "who's":[["+ verbo / -ing","who is / who has","Who's coming?"]],
+ "whose":[["+ sustantivo","posesivo (cuyo)","Whose book is this?"]]
+};
+var formChips=document.getElementById('formChips');
+var patternChips=document.getElementById('patternChips');
+var curForm=null,lastSpeech='';
+Object.keys(decoder).forEach(function(f){
+  var b=document.createElement('button');
+  b.className='chip';b.textContent=f;
+  b.onclick=function(){
+    curForm=f;
+    document.querySelectorAll('#formChips .chip').forEach(function(c){c.classList.remove('sel');});
+    b.classList.add('sel');
+    renderPatterns();
+    document.getElementById('rForm').textContent=f+' + …';
+    document.getElementById('rForm').style.color='var(--gold)';
+    document.getElementById('rMean').textContent='Ahora elige qué tipo de palabra viene después.';
+    document.getElementById('rEx').textContent='';
+    speak(f);
+  };
+  formChips.appendChild(b);
+});
+function renderPatterns(){
+  patternChips.innerHTML='';
+  decoder[curForm].forEach(function(pt){
+    var c=document.createElement('button');
+    c.className='pat';c.textContent=pt[0];
+    c.onclick=function(){
+      document.querySelectorAll('.pat').forEach(function(x){x.classList.remove('sel');});
+      c.classList.add('sel');
+      document.getElementById('rForm').style.color='var(--emerald)';
+      document.getElementById('rForm').textContent=curForm+' '+pt[0]+' ⇒ '+pt[1];
+      document.getElementById('rMean').innerHTML='⚡ Interpretación: <strong>'+pt[1]+'</strong>';
+      document.getElementById('rEx').textContent='Ejemplo: '+pt[2];
+      lastSpeech=pt[2].replace(/\//g,' ');
+      speak(lastSpeech);
+    };
+    patternChips.appendChild(c);
+  });
+}
+document.getElementById('replayBtn').onclick=function(){
+  if(lastSpeech)speak((curForm?curForm+'. ':'')+lastSpeech);
+};
+</script>
+</body>
+</html>
